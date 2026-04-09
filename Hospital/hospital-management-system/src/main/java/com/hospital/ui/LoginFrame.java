@@ -39,7 +39,7 @@ public class LoginFrame extends JFrame {
     private static final Color EXIT_BORDER   = new Color(252, 165, 165);
     private static final Color EXIT_TEXT     = new Color(220, 38,  38);
     private static final Color EXIT_HOVER    = new Color(255, 241, 242);
-    // ──────────────────────────────────────────────────────────────────────
+    
 
     public LoginFrame() {
         userDAO = new UserDAO();
@@ -62,9 +62,7 @@ public class LoginFrame extends JFrame {
         }
     }
 
-    // ╔═══════════════════════════════╗
-    // ║          LAYOUT               ║
-    // ╚═══════════════════════════════╝
+
     private void buildUI() {
         // Full-window gradient background
         GradientBackground bg = new GradientBackground(BG_TOP, BG_BOT);
@@ -88,17 +86,16 @@ public class LoginFrame extends JFrame {
                 new RoundedBorder(20, new Color(226, 232, 240), SURFACE),
                 new EmptyBorder(36, 32, 32, 32)));
 
-        // ── Logo ring ────────────────────────────────────────────────────
+        
         card.add(centred(createLogoRing()));
         card.add(vgap(16));
 
-        // ── Title & subtitle ─────────────────────────────────────────────
+        
         card.add(centred(label("Welcome back", 22, Font.BOLD, TEXT_DARK)));
         card.add(vgap(4));
         card.add(centred(label("Hospital Management System", 12, Font.PLAIN, TEXT_MUTED)));
         card.add(vgap(28));
 
-        // ── Fields ───────────────────────────────────────────────────────
         usernameField = new JTextField();
         passwordField = new JPasswordField();
         eyeButton     = new JButton("\uD83D\uDC41");  // 👁
@@ -108,7 +105,6 @@ public class LoginFrame extends JFrame {
         card.add(fieldBlock("PASSWORD", "\uD83D\uDD12", passwordField, eyeButton));
         card.add(vgap(6));
 
-        // ── Validation message ────────────────────────────────────────────
         messageLabel = new JLabel(" ");
         messageLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         messageLabel.setForeground(ERR_COLOR);
@@ -116,26 +112,21 @@ public class LoginFrame extends JFrame {
         card.add(messageLabel);
         card.add(vgap(10));
 
-        // ── Login button ──────────────────────────────────────────────────
         loginButton = createGradientButton("Sign In", INDIGO, BLUE);
         card.add(loginButton);
         card.add(vgap(10));
 
-        // ── Exit button ───────────────────────────────────────────────────
         exitButton = createOutlineButton("Exit", EXIT_BORDER, EXIT_TEXT, EXIT_HOVER);
         card.add(exitButton);
         card.add(vgap(20));
 
-        // ── Footer hint ───────────────────────────────────────────────────
         JLabel hint = label("Default: admin / admin123", 11, Font.ITALIC, TEXT_HINT);
         card.add(centred(hint));
 
         return card;
     }
 
-    // ╔═══════════════════════════════╗
-    // ║       FIELD BUILDER           ║
-    // ╚═══════════════════════════════╝
+    
     private JPanel fieldBlock(String labelText, String iconText,
                               JTextField field, JButton toggle) {
 
@@ -219,9 +210,7 @@ public class LoginFrame extends JFrame {
         });
     }
 
-    // ╔═══════════════════════════════╗
-    // ║         BUTTONS               ║
-    // ╚═══════════════════════════════╝
+    
     private JButton createGradientButton(String text, Color c1, Color c2) {
         JButton btn = new JButton(text) {
             protected void paintComponent(Graphics g) {
@@ -286,9 +275,7 @@ public class LoginFrame extends JFrame {
         return btn;
     }
 
-    // ╔═══════════════════════════════╗
-    // ║         LOGO RING             ║
-    // ╚═══════════════════════════════╝
+    
     private JPanel createLogoRing() {
         JPanel ring = new JPanel() {
             protected void paintComponent(Graphics g) {
@@ -313,9 +300,7 @@ public class LoginFrame extends JFrame {
         return ring;
     }
 
-    // ╔═══════════════════════════════╗
-    // ║          EVENTS               ║
-    // ╚═══════════════════════════════╝
+    
     private void wireEvents() {
         loginButton.addActionListener(e -> performLogin());
         exitButton.addActionListener(e -> System.exit(0));
@@ -376,9 +361,7 @@ public class LoginFrame extends JFrame {
         messageLabel.setForeground(color);
     }
 
-    // ╔═══════════════════════════════╗
-    // ║          UTILITIES            ║
-    // ╚═══════════════════════════════╝
+    
     private JLabel label(String text, int size, int style, Color color) {
         JLabel l = new JLabel(text);
         l.setFont(new Font("Segoe UI", style, size));
